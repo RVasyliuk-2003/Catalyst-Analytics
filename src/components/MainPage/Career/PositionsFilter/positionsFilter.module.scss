@@ -1,0 +1,207 @@
+.positionsFilter {
+  padding: 124px 0px 162px 0px;
+
+  &__filters {
+    padding: 50px 0px;
+    background-color: #0b0b0b;
+    border-radius: 16px;
+
+    display: flex;
+    gap: 16px;
+    justify-content: space-between;
+
+    > select {
+      border-radius: 100px;
+      padding: 10px 20px;
+      max-width: 220px;
+      width: 100%;
+      height: 56px;
+      background-color: #191919;
+
+      border: none;
+
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+  }
+
+  &__filters_inpt_box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    border-radius: 100px;
+    padding: 10px 10px 10px 20px;
+    max-width: 320px;
+    width: 100%;
+    height: 56px;
+    background-color: #191919;
+
+    > input {
+      background-color: initial;
+      border: none;
+
+      font-weight: 500;
+      font-size: 1rem;
+      line-height: 140%;
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    > div {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      border-radius: 100px;
+      background-color: var(--btn-blue);
+      width: 36px;
+      height: 36px;
+
+      > img {
+        width: 24px;
+        height: 24px;
+      }
+    }
+  }
+
+  &__title {
+    margin-top: 75px;
+    font-weight: 600;
+    font-size: 2.25rem;
+    text-align: center;
+    color: #f9efec;
+  }
+
+  &__cards {
+    margin-top: 50px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+    &__card {
+      max-width: 623px;
+      width: 100%;
+      height: 600px;
+      padding: 50px;
+
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+
+      border-radius: 14px;
+      background-color: #1a1a1a;
+    }
+
+    &__card_title_box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    &__card_svg_cont {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 20px;
+      width: 74px;
+      height: 74px;
+      background-color: #1f1f1f;
+    }
+
+    &__card_svg {
+      width: 34px;
+      height: 34px;
+    }
+
+    &__card_title {
+      font-weight: 500;
+      font-size: 1.875rem;
+      line-height: 150%;
+      color: #f9efec;
+    }
+
+    &__card_salary_box {
+      padding: 10px 16px;
+      border-radius: 45px;
+      max-width: max-content;
+      width: 100%;
+
+      background-color: #1f1f1f;
+
+      > span {
+        font-size: 1.125rem;
+        line-height: 150%;
+        color: #b3b3b2;
+
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        > b {
+          font-weight: 500;
+          font-size: 1.125rem;
+          line-height: 150%;
+          color: #e6e6e6;
+        }
+      }
+    }
+
+    &__card_data_box {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+
+      > span {
+        padding: 10px 16px;
+        border-radius: 45px;
+        max-width: max-content;
+        width: 100%;
+
+        font-size: 1.125rem;
+        line-height: 150%;
+        color: #b3b3b2;
+        background-color: #1f1f1f;
+
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        > b {
+          font-weight: 500;
+          font-size: 1.125rem;
+          line-height: 150%;
+          color: #e6e6e6;
+        }
+      }
+    }
+
+    &__card_title_skill {
+      font-weight: 500;
+      font-size: 1.5rem;
+      line-height: 150%;
+      color: #f9efec;
+    }
+
+    &__card_summary {
+      margin-top: 12px;
+      font-size: 1.125rem;
+      line-height: 150%;
+      color: #b3b3b2;
+    }
+
+    &__card_btn {
+      border-radius: 12px;
+      padding: 18px 24px;
+      width: 523px;
+      background-color: var(--btn-blue);
+      border: none;
+
+      font: 1.125rem/500 150% "Roboto Flex" var(--font-roboto);
+      color: #fff;
+    }
+  }
+}
