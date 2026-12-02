@@ -48,38 +48,121 @@ const PositionsFilter = () => {
   return (
     <section className={style.positionsFilter}>
       <div className={style.positionsFilter__filters}>
-        <select value={isDepart} onChange={(e) => setIsDepart(e.target.value)}>
-          <option value="All Departments">{"All Departments"}</option>
-          {departments.map((dep, id) => (
-            <option key={id} value={dep}>
-              {dep}
-            </option>
-          ))}
-        </select>
-        <select value={isExpir} onChange={(e) => setIsExpir(e.target.value)}>
-          <option value="All experience">{"All experience"}</option>
-          {experience.map((ex, id) => (
-            <option key={id} value={ex}>
-              {ex}
-            </option>
-          ))}
-        </select>
-        <select value={isjobs} onChange={(e) => setIsJobse(e.target.value)}>
-          <option value="All jobs">{"All jobs"}</option>
-          {jobType.map((jp, id) => (
-            <option key={id} value={jp}>
-              {jp}
-            </option>
-          ))}
-        </select>
-        <select value={isWorks} onChange={(e) => setIsWorks(e.target.value)}>
-          <option value="All Works">{"All Works"}</option>
-          {workplaceType.map((w, id) => (
-            <option key={id} value={w}>
-              {w}
-            </option>
-          ))}
-        </select>
+        <div className={style.positionsFilter__select_box}>
+          <select
+            className={style.positionsFilter__select}
+            value={isDepart}
+            onChange={(e) => setIsDepart(e.target.value)}
+          >
+            <option value="All Departments">All Departments</option>
+            {departments.map((dep, id) => (
+              <option key={id} value={dep}>
+                {dep}
+              </option>
+            ))}
+          </select>
+          <svg
+            className={style.positionsFilter__arrow}
+            width="9"
+            height="8"
+            viewBox="0 0 9 8"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M0.176272 1.2995L3.40777 6.8965C3.82027 7.6115 4.49527 7.6115 4.90777 6.8965L8.13927 1.299C8.55227 0.584 8.21427 0 7.38927 0H0.926271C0.101272 0 -0.236728 0.5845 0.176272 1.2995Z"
+              fill="white"
+            />
+          </svg>
+        </div>
+
+        <div className={style.positionsFilter__select_box}>
+          <select
+            className={style.positionsFilter__select}
+            value={isExpir}
+            onChange={(e) => setIsExpir(e.target.value)}
+          >
+            <option value="All experience">All experience</option>
+            {experience.map((ex, id) => (
+              <option key={id} value={ex}>
+                {ex}
+              </option>
+            ))}
+          </select>
+          <svg
+            className={style.positionsFilter__arrow}
+            width="9"
+            height="8"
+            viewBox="0 0 9 8"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M0.176272 1.2995L3.40777 6.8965C3.82027 7.6115 4.49527 7.6115 4.90777 6.8965L8.13927 1.299C8.55227 0.584 8.21427 0 7.38927 0H0.926271C0.101272 0 -0.236728 0.5845 0.176272 1.2995Z"
+              fill="white"
+            />
+          </svg>
+        </div>
+
+        <div className={style.positionsFilter__select_box}>
+          <select
+            className={style.positionsFilter__select}
+            value={isjobs}
+            onChange={(e) => setIsJobse(e.target.value)}
+          >
+            <option value="All jobs">All jobs</option>
+            {jobType.map((jp, id) => (
+              <option key={id} value={jp}>
+                {jp}
+              </option>
+            ))}
+          </select>
+          <svg
+            className={style.positionsFilter__arrow}
+            width="9"
+            height="8"
+            viewBox="0 0 9 8"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M0.176272 1.2995L3.40777 6.8965C3.82027 7.6115 4.49527 7.6115 4.90777 6.8965L8.13927 1.299C8.55227 0.584 8.21427 0 7.38927 0H0.926271C0.101272 0 -0.236728 0.5845 0.176272 1.2995Z"
+              fill="white"
+            />
+          </svg>
+        </div>
+
+        <div className={style.positionsFilter__select_box}>
+          <select
+            className={style.positionsFilter__select}
+            value={isWorks}
+            onChange={(e) => setIsWorks(e.target.value)}
+          >
+            <option value="All Works">All Works</option>
+            {workplaceType.map((w, id) => (
+              <option key={id} value={w}>
+                {w}
+              </option>
+            ))}
+          </select>
+          <svg
+            className={style.positionsFilter__arrow}
+            width="9"
+            height="8"
+            viewBox="0 0 9 8"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true"
+          >
+            <path
+              d="M0.176272 1.2995L3.40777 6.8965C3.82027 7.6115 4.49527 7.6115 4.90777 6.8965L8.13927 1.299C8.55227 0.584 8.21427 0 7.38927 0H0.926271C0.101272 0 -0.236728 0.5845 0.176272 1.2995Z"
+              fill="white"
+            />
+          </svg>
+        </div>
         <div className={style.positionsFilter__filters_inpt_box}>
           <input
             value={isSearch}

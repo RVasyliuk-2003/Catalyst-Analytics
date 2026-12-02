@@ -9,20 +9,37 @@
     display: flex;
     gap: 16px;
     justify-content: space-between;
+  }
 
-    > select {
-      border-radius: 100px;
-      padding: 10px 20px;
-      max-width: 220px;
-      width: 100%;
-      height: 56px;
-      background-color: #191919;
+  &__select_box {
+    position: relative;
+    max-width: 220px;
+    width: 100%;
+    height: 56px;
+  }
 
-      border: none;
+  &__select {
+    appearance: none;
+    -webkit-appearance: none;
+    border-radius: 100px;
+    padding: 10px 36px 10px 20px;
+    width: 100%;
+    height: 100%;
+    background-color: #191919;
 
-      font-size: 1rem;
-      color: rgba(255, 255, 255, 0.7);
-    }
+    border: none;
+    cursor: pointer;
+
+    font-size: 1rem;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  &__arrow {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
   }
 
   &__filters_inpt_box {
