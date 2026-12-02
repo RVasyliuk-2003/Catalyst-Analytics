@@ -1,5 +1,6 @@
 import style from "./positionsFilter.module.scss";
 import { openPosition } from "./openPosition";
+import { useState } from "react";
 
 import search from "./../../../../assets/images/search.svg";
 
@@ -9,39 +10,83 @@ const PositionsFilter = () => {
   const jobType = [...new Set(openPosition.map((i) => i.jobType))];
   const workplaceType = [...new Set(openPosition.map((i) => i.workplaceType))];
 
+  const [isDepart, setIsDepart] = useState("All Departments");
+  const [isExpir, setIsExpir] = useState("All experience");
+  const [isjobs, setIsJobse] = useState("All jobs");
+  const [isWorks, setIsWorks] = useState("All Works");
+  const [isSearch, setIsSearch] = useState("");
+
+  const renderJobs = openPosition.filter((ell) => {
+    if (isDepart !== ell.department && isDepart !== "All Departments") {
+      return false;
+    }
+    if (isExpir !== ell.experience && isExpir !== "All experience") {
+      return false;
+    }
+    if (isjobs !== ell.jobType && isjobs !== "All jobs") {
+      return false;
+    }
+    if (isWorks !== ell.workplaceType && isWorks !== "All Works") {
+      return false;
+    }
+
+    const query = isSearch.trim().toLowerCase();
+
+    if (query) {
+      const titl = ell.title.toLowerCase().includes(query);
+      const skils = ell.skillsSummary.toLowerCase().includes(query);
+      const dep = ell.department.toLowerCase().includes(query);
+
+      if (!titl && !skils && !dep) {
+        return false;
+      }
+    }
+
+    return true;
+  });
+
   return (
     <section className={style.positionsFilter}>
       <div className={style.positionsFilter__filters}>
-        <select>
+        <select value={isDepart} onChange={(e) => setIsDepart(e.target.value)}>
+          <option value="All Departments">{"All Departments"}</option>
           {departments.map((dep, id) => (
             <option key={id} value={dep}>
               {dep}
             </option>
           ))}
         </select>
-        <select>
+        <select value={isExpir} onChange={(e) => setIsExpir(e.target.value)}>
+          <option value="All experience">{"All experience"}</option>
           {experience.map((ex, id) => (
-            <option key={id} value={experience}>
+            <option key={id} value={ex}>
               {ex}
             </option>
           ))}
         </select>
-        <select>
+        <select value={isjobs} onChange={(e) => setIsJobse(e.target.value)}>
+          <option value="All jobs">{"All jobs"}</option>
           {jobType.map((jp, id) => (
-            <option key={id} value={jobType}>
+            <option key={id} value={jp}>
               {jp}
             </option>
           ))}
         </select>
-        <select>
+        <select value={isWorks} onChange={(e) => setIsWorks(e.target.value)}>
+          <option value="All Works">{"All Works"}</option>
           {workplaceType.map((w, id) => (
-            <option key={id} value={workplaceType}>
+            <option key={id} value={w}>
               {w}
             </option>
           ))}
         </select>
         <div className={style.positionsFilter__filters_inpt_box}>
-          <input type="text" placeholder="Search by keywords..." />
+          <input
+            value={isSearch}
+            onChange={(e) => setIsSearch(e.target.value)}
+            type="text"
+            placeholder="Search by keywords..."
+          />
           <div>
             <img src={search} alt="search" />
           </div>
@@ -51,7 +96,7 @@ const PositionsFilter = () => {
       <h2 className={style.positionsFilter__title}>Open Positions</h2>
 
       <div className={style.positionsFilter__cards}>
-        {openPosition.map((ell) => {
+        {renderJobs.map((ell) => {
           return (
             <div key={ell.id} className={style.positionsFilter__cards__card}>
               <div className={style.positionsFilter__cards__card_title_box}>
