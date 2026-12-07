@@ -1,6 +1,7 @@
 import style from "./positionsFilter.module.scss";
 import { openPosition } from "./openPosition";
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 import search from "./../../../../assets/images/search.svg";
 
@@ -44,6 +45,8 @@ const PositionsFilter = () => {
 
     return true;
   });
+
+  // const refID = useRef(openPosition.map((el) => el.id));
 
   return (
     <section className={style.positionsFilter}>
@@ -180,6 +183,8 @@ const PositionsFilter = () => {
 
       <div className={style.positionsFilter__cards}>
         {renderJobs.map((ell) => {
+          // const jopID = renderJobs.find((j) => j.id === refID);
+
           return (
             <div key={ell.id} className={style.positionsFilter__cards__card}>
               <div className={style.positionsFilter__cards__card_title_box}>
@@ -253,9 +258,13 @@ const PositionsFilter = () => {
                 </p>
               </div>
 
-              <button className={style.positionsFilter__cards__card_btn}>
+              <Link
+                to={`/CareerDetalisPage/${ell.id}`}
+                className={style.positionsFilter__cards__card_btn}
+                target="_blank"
+              >
                 Apply Now
-              </button>
+              </Link>
             </div>
           );
         })}

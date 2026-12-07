@@ -211,12 +211,15 @@
     }
 
     &__card_btn {
+      text-decoration: none;
+
       border-radius: 12px;
       padding: 18px 24px;
       width: 523px;
       background-color: var(--btn-blue);
       border: none;
 
+      text-align: center;
       font: 1.125rem/500 150% "Roboto Flex" var(--font-roboto);
       color: #fff;
     }
