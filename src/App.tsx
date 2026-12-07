@@ -57,7 +57,6 @@ const App = () => {
           </filter>
         </defs>
       </svg>
-      ;
       <Header />
       <Main />
       <Footer />
