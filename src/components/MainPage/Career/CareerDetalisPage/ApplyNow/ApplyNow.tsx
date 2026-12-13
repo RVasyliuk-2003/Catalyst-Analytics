@@ -1,6 +1,11 @@
 import style from "./applyNow.module.scss";
+import { useState } from "react";
+import { PhoneInput } from "react-international-phone";
+import "react-international-phone/style.css";
 
 export const ApplyNow = () => {
+  const [phone, setPhone] = useState("");
+
   return (
     <form className={style.form}>
       <h2 className={style.form__tilte}>Apply Now</h2>
@@ -18,10 +23,12 @@ export const ApplyNow = () => {
       </div>
       <input placeholder="Email*" type="email" />
       <input placeholder="Headline (Optional)" type="text" />
-      <input
+      <PhoneInput
+        defaultCountry="us"
         className={style.form__inpt_phone}
         placeholder="Phone Number"
-        type="tel"
+        value={phone}
+        onChange={(value) => setPhone(value)}
       />
       <textarea
         className={`${style.form__inpt} ${style.form__textera}`}
