@@ -3,6 +3,8 @@ import { openPosition } from "../PositionsFilter/openPosition";
 import { useParams } from "react-router-dom";
 import svg from "./images/svgForText.svg";
 
+import { ApplyNow } from "./ApplyNow/ApplyNow.tsx";
+
 export const CareerDetalisPage = () => {
   const { id } = useParams();
   const job = openPosition.find((el) => el.id === id);
@@ -124,6 +126,8 @@ export const CareerDetalisPage = () => {
           </button>
         </div>
       </div>
+
+      {job && <ApplyNow />}
     </section>
   );
 };
