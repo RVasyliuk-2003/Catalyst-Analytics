@@ -3,6 +3,7 @@ import addFileSvg from "./../images/Vector.svg";
 import { useState, useRef } from "react";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
+import { Turnstile } from "@marsidev/react-turnstile";
 
 export const ApplyNow = () => {
   const [phone, setPhone] = useState("");
@@ -22,6 +23,21 @@ export const ApplyNow = () => {
     const droppedFile = e.dataTransfer.files?.[0];
     if (droppedFile) setFile(droppedFile);
   };
+
+  // for turnstile
+
+  const [captchaToken, setCaptchaToken] = useState<string | null>(null);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!captchaToken) {
+      alert("Будь ласка, підтвердіть, що ви не робот");
+      return;
+    }
+    // Далі формуєш FormData (бо є файл) і відправляєш на сервер / Telegram / Supabase
+  };
+
+  handleSubmit;
 
   return (
     <form className={style.form}>
@@ -95,6 +111,13 @@ export const ApplyNow = () => {
           </p>
         )}
       </div>
+
+      <Turnstile
+        siteKey="0x4AAAAAAGtwNwpgN9_rr_td"
+        options={{ theme: "light" }} // or "dark"
+        onSuccess={(token) => setCaptchaToken(token)}
+        onExpire={() => setCaptchaToken(null)}
+      />
 
       <button className={style.form__btn}>Submit Application</button>
     </form>
