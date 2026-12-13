@@ -1,10 +1,27 @@
 import style from "./applyNow.module.scss";
-import { useState } from "react";
+import addFileSvg from "./../images/Vector.svg";
+import { useState, useRef } from "react";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
 
 export const ApplyNow = () => {
   const [phone, setPhone] = useState("");
+
+  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const selectedFile = e.target.files?.[0];
+    if (selectedFile) setFile(selectedFile);
+  };
+
+  const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    setIsDragging(false);
+    const droppedFile = e.dataTransfer.files?.[0];
+    if (droppedFile) setFile(droppedFile);
+  };
 
   return (
     <form className={style.form}>
@@ -35,7 +52,49 @@ export const ApplyNow = () => {
         placeholder="Application Submission"
       ></textarea>
 
-      <div className={style.add_file}></div>
+      <div
+        className={`${style.dropzone} ${isDragging ? style.dropzoneActive : ""}`}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setIsDragging(true);
+        }}
+        onDragLeave={() => setIsDragging(false)}
+        onDrop={handleDrop}
+      >
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept=".pdf,.doc,.docx"
+          hidden
+          onChange={handleFileChange}
+        />
+
+        <img src={addFileSvg} alt="addFileSvg" />
+
+        {file ? (
+          <p>
+            Selected: <strong>{file.name}</strong>
+            <button
+              className={style.removeBtn}
+              type="button"
+              onClick={() => setFile(null)}
+            >
+              Remove
+            </button>
+          </p>
+        ) : (
+          <p>
+            Drag & Drop File Here or{" "}
+            <button
+              type="button"
+              className={style.browseLink}
+              onClick={() => fileInputRef.current?.click()}
+            >
+              Browse File
+            </button>
+          </p>
+        )}
+      </div>
 
       <button className={style.form__btn}>Submit Application</button>
     </form>
