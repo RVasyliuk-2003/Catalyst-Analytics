@@ -6,8 +6,6 @@ import "react-international-phone/style.css";
 import { Turnstile } from "@marsidev/react-turnstile";
 
 export const ApplyNow = () => {
-  const [phone, setPhone] = useState("");
-
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -25,6 +23,8 @@ export const ApplyNow = () => {
   };
 
   // for turnstile
+  // -----------------------------------------------------------------------------------------------------
+  // -----------------------------------------------------------------------------------------------------
 
   const [captchaToken, setCaptchaToken] = useState<string | null>(null);
 
@@ -34,38 +34,145 @@ export const ApplyNow = () => {
       alert("Будь ласка, підтвердіть, що ви не робот");
       return;
     }
-    // Далі формуєш FormData (бо є файл) і відправляєш на сервер / Telegram / Supabase
+    // Далі формується FormData (бо є файл) і відправляється на сервер / Telegram / Supabase
   };
 
   handleSubmit;
 
+  // -----------------------------------------------------------------------------------------------------
+  // -----------------------------------------------------------------------------------------------------
+
+  const [phone, setPhone] = useState("");
+  const [fname, setFname] = useState("");
+  const [lname, setLname] = useState("");
+  const [email, setEmail] = useState("");
+  const [headline, setHeadline] = useState("");
+  const [message, setMessage] = useState("");
+
+  const cleanPhoneDigits = phone.replace(/\D/g, "");
+
+  const isFnameValid = fname.trim().length >= 3;
+  const isLnameValid = lname.trim().length >= 3;
+  const isEmailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const isPhoneValid = cleanPhoneDigits.length >= 8; // враховує код країни + номер
+
+  const [submitted, setSubmitted] = useState(false);
+
+  const errors = {
+    fname: isFnameValid ? "" : "Please enter a valid first name",
+    lname: isLnameValid ? "" : "Please enter a valid last name",
+    email: isEmailValid ? "" : "Please enter a valid email address",
+    phone: isPhoneValid ? "" : "Please enter a valid phone number",
+  };
+
+  const hasErrors = Object.values(errors).some(Boolean);
+
+  const formCheck = (e: React.FormEvent) => {
+    e.preventDefault();
+
+    setSubmitted(true);
+    if (hasErrors) return;
+    if (!captchaToken) {
+      alert("...");
+      return;
+    }
+
+    setFname("");
+    setLname("");
+    setEmail("");
+    setPhone("");
+    setHeadline("");
+    setMessage("");
+    setFile(null);
+  };
+
   return (
-    <form className={style.form}>
+    <form className={style.form} onSubmit={formCheck}>
       <h2 className={style.form__tilte}>Apply Now</h2>
       <div className={style.form__name_box}>
-        <input
-          className={style.form__inpts_name}
-          placeholder="First Name*"
-          type="text"
-        />
-        <input
-          className={style.form__inpts_name}
-          placeholder="Last Name*"
-          type="text"
-        />
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "6px",
+            width: "100%",
+          }}
+        >
+          <input
+            className={style.form__inpts_name}
+            placeholder="First Name*"
+            type="text"
+            value={fname}
+            onChange={(e) => setFname(e.target.value)}
+          />
+          {submitted && errors.fname && (
+            <span className={style.infoError}>{errors.fname}</span>
+          )}
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "6px",
+            width: "100%",
+          }}
+        >
+          <input
+            className={style.form__inpts_name}
+            placeholder="Last Name*"
+            type="text"
+            value={lname}
+            onChange={(e) => setLname(e.target.value)}
+          />
+          {submitted && errors.lname && (
+            <span className={style.infoError}>{errors.lname}</span>
+          )}
+        </div>
       </div>
-      <input placeholder="Email*" type="email" />
-      <input placeholder="Headline (Optional)" type="text" />
-      <PhoneInput
-        defaultCountry="us"
-        className={style.form__inpt_phone}
-        placeholder="Phone Number"
-        value={phone}
-        onChange={(value) => setPhone(value)}
+      <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+        <input
+          placeholder="Email*"
+          type="email"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        {submitted && errors.email && (
+          <span className={style.infoError}>{errors.email}</span>
+        )}
+      </div>
+
+      <input
+        placeholder="Headline (Optional)"
+        type="text"
+        value={headline}
+        onChange={(e) => setHeadline(e.target.value)}
       />
+
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "6px",
+        }}
+      >
+        <PhoneInput
+          defaultCountry="us"
+          className={style.form__inpt_phone}
+          placeholder="Phone Number"
+          value={phone}
+          onChange={(value) => setPhone(value)}
+        />
+        {submitted && errors.phone && (
+          <span className={style.infoError}>{errors.phone}</span>
+        )}
+      </div>
+
       <textarea
         className={`${style.form__inpt} ${style.form__textera}`}
         placeholder="Application Submission"
+        value={message}
+        onChange={(e) => setMessage(e.target.value)}
       ></textarea>
 
       <div
@@ -119,7 +226,13 @@ export const ApplyNow = () => {
         onExpire={() => setCaptchaToken(null)}
       />
 
-      <button className={style.form__btn}>Submit Application</button>
+      <button
+        type="submit"
+        // onClick={(e) => formCheck(e)}
+        className={style.form__btn}
+      >
+        Submit Application
+      </button>
     </form>
   );
 };
