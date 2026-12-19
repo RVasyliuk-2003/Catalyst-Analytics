@@ -1,0 +1,74 @@
+.contactForm {
+  margin-top: 90px;
+  margin-bottom: 110px;
+
+  h3 {
+    font-weight: 600;
+    font-size: 1.25rem;
+    color: #fff;
+  }
+
+  input,
+  textarea {
+    border-radius: 5px;
+    padding: 12px 14px;
+    width: 100%;
+    height: 42px;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+  }
+
+  textarea {
+    height: 114px;
+    min-height: 114px;
+    max-height: 114px;
+    resize: none;
+  }
+
+  &__main_container {
+    display: flex;
+    justify-content: space-between;
+    gap: 29px;
+
+    &__form {
+      margin-top: 24px;
+
+      max-width: 642px;
+      width: 100%;
+      border-radius: 24px;
+      padding: 32px 40px;
+      background-color: var(--bg-card);
+
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+
+      &__inpt_name_box {
+        display: flex;
+        justify-content: space-between;
+
+        > input {
+          max-width: 274px;
+          width: 100%;
+        }
+      }
+
+      &__btn {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+
+        border-radius: 5px;
+        width: 100%;
+        height: 46px;
+        border: none;
+        background-color: var(--btn-blue);
+
+        font-weight: 500;
+        font-size: 0.9375rem;
+        color: #fff;
+      }
+    }
+  }
+}
