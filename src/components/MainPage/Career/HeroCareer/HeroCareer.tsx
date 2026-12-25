@@ -1,5 +1,6 @@
 import style from "./heroCareer.module.scss";
 import carerImg from "./images/careerImg.webp";
+import { Link } from "react-router-dom";
 
 import fone from "./../../../../assets/images/frame.svg";
 
@@ -17,9 +18,12 @@ const HeroCareer = () => {
             learning, and blockchain to solve meaningful problems.
           </p>
 
-          <button className={style.heroCareer__container_text__btn}>
+          <Link
+            to="/about-us"
+            className={style.heroCareer__container_text__btn}
+          >
             Explore Open Positions
-          </button>
+          </Link>
         </div>
 
         <img

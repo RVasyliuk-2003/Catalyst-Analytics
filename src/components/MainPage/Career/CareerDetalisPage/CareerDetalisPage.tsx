@@ -4,21 +4,23 @@ import { openPosition } from "../PositionsFilter/openPosition";
 import { useParams } from "react-router-dom";
 import svg from "./images/svgForText.svg";
 
+import { useRef } from "react";
+
 import { ApplyNow } from "./ApplyNow/ApplyNow.tsx";
 
 export const CareerDetalisPage = () => {
   const { id } = useParams();
   const job = openPosition.find((el) => el.id === id);
 
+  const formRef = useRef<HTMLFormElement>(null);
+
   // for Similar Positions
 
   const sameCategory = [...openPosition].filter(
-    (i) =>
-      String(i.id) !== String(job?.id) && i.jobType === job?.jobType,
+    (i) => String(i.id) !== String(job?.id) && i.jobType === job?.jobType,
   );
   const others = [...openPosition].filter(
-    (i) =>
-      String(i.id) !== String(job?.id) && i.jobType !== job?.jobType,
+    (i) => String(i.id) !== String(job?.id) && i.jobType !== job?.jobType,
   );
   const similarJobs = [...sameCategory, ...others].slice(0, 4);
 
@@ -26,7 +28,14 @@ export const CareerDetalisPage = () => {
     <section className={style.detalisPage}>
       <div className={style.detalisPage__hero}>
         <h2 className={style.detalisPage__h2}>{job?.title}</h2>
-        <button className={style.detalisPage__btn}>Apply Now</button>
+        <button
+          className={style.detalisPage__btn}
+          onClick={() =>
+            formRef.current?.scrollIntoView({ behavior: "smooth" })
+          }
+        >
+          Apply Now
+        </button>
       </div>
 
       <div className={style.detalisPage__main_conatiner}>
@@ -134,13 +143,18 @@ export const CareerDetalisPage = () => {
             </span>
           </div>
 
-          <button className={style.detalisPage__this_vacance_card__btn}>
+          <button
+            className={style.detalisPage__this_vacance_card__btn}
+            onClick={() =>
+              formRef.current?.scrollIntoView({ behavior: "smooth" })
+            }
+          >
             Apply Now
           </button>
         </div>
       </div>
 
-      {job && <ApplyNow />}
+      {job && <ApplyNow formRef={formRef} />}
 
       <h3 className={style.detalisPage__title_similar}>Similar Positions</h3>
       <div className={style.detalisPage__cards}>

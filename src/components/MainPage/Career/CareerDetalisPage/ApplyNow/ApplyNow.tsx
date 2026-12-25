@@ -1,11 +1,15 @@
 import style from "./applyNow.module.scss";
 import addFileSvg from "./../images/Vector.svg";
-import { useState, useRef } from "react";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
 import { Turnstile } from "@marsidev/react-turnstile";
+import { useRef, useState, type RefObject } from "react";
 
-export const ApplyNow = () => {
+interface ApplyNowProps {
+  formRef?: RefObject<HTMLFormElement | null>;
+}
+
+export const ApplyNow = ({ formRef }: ApplyNowProps) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [file, setFile] = useState<File | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -87,7 +91,7 @@ export const ApplyNow = () => {
   };
 
   return (
-    <form className={style.form} onSubmit={formCheck}>
+    <form className={style.form} ref={formRef ?? null} onSubmit={formCheck}>
       <h2 className={style.form__tilte}>Apply Now</h2>
       <div className={style.form__name_box}>
         <div

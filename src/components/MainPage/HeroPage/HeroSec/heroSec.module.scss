@@ -53,6 +53,10 @@
   }
 
   &__text_btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
     margin-top: 33px;
     width: 165px;
     height: 42px;

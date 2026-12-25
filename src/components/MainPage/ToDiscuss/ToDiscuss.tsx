@@ -1,4 +1,5 @@
 import style from "./toDiscuss.module.scss";
+import { Link } from "react-router-dom";
 
 const ToDiscuss = () => {
   return (
@@ -8,7 +9,9 @@ const ToDiscuss = () => {
         <p className={style.toDiscuss__text}>
           Your Product Needs With <span>Catalyst Analytic</span> Experts?
         </p>
-        <button className={style.toDiscuss__btn}>Get In Touch</button>
+        <Link to="/contact-us" className={style.toDiscuss__btn}>
+          Get In Touch
+        </Link>
       </div>
     </section>
   );

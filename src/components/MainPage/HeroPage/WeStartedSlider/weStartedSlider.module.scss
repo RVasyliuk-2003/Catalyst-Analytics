@@ -238,8 +238,11 @@
   font-weight: 700;
   font-size: 0.875rem;
   line-height: 100%;
-  text-align: center;
   color: #fff;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 /* Градієнти тепер прив'язані до .sliderContainer */

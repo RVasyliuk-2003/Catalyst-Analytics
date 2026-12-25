@@ -1,9 +1,13 @@
 import style from "./heroContact.module.scss";
+import { useRef } from "react";
+import ContactForm from "../ContactForm/ContactForm";
 
 import heroImg from "./images/contactImg.webp";
 import imgAbsolute from "./../../../../assets/images/frame.svg";
 
 const HeroContact = () => {
+  const formRef = useRef<HTMLFormElement>(null);
+
   return (
     <section className={style.heroContact}>
       <div className={style.heroContact__hero_container}>
@@ -13,7 +17,17 @@ const HeroContact = () => {
             Get in touch with our team to discuss how we can help transform your
             business. We’re here to help.
           </p>
-          <button className={style.heroContact__btn}>Get In Touch Now</button>
+          <button
+            className={style.heroContact__btn}
+            onClick={() =>
+              formRef.current?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              })
+            }
+          >
+            Get In Touch Now
+          </button>
         </div>
 
         <img className={style.heroContact__img} src={heroImg} alt="heroImg" />
@@ -28,6 +42,7 @@ const HeroContact = () => {
           alt="imgAbsolute"
         />
       </div>
+      <ContactForm formRef={formRef} />
     </section>
   );
 };

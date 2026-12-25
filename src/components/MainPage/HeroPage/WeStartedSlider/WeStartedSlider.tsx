@@ -1,5 +1,6 @@
 import style from "./weStartedSlider.module.scss";
 import icon from "./images/icon_3x.webp";
+import { Link } from "react-router-dom";
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Pagination } from "swiper/modules";
@@ -228,7 +229,9 @@ const WeStartedSlider = () => {
           </SwiperSlide>
         </Swiper>
 
-        <button className={style.btn}>Learn More</button>
+        <Link to="/about-us" className={style.btn}>
+          Learn More
+        </Link>
       </div>
     </section>
   );

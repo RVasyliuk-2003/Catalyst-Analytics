@@ -1,14 +1,18 @@
 import style from "./contactForm.module.scss";
-import { useState } from "react";
 import { PhoneInput } from "react-international-phone";
 import "react-international-phone/style.css";
+import { useState, type RefObject } from "react";
 
 import send from "./../../../../assets/images/send.svg";
 import phoneSvg from "./images/phone.svg";
 import emailSvg from "./images/email.svg";
 import location from "./images/location.svg";
 
-const ContactForm = () => {
+interface ContactFormProps {
+  formRef?: RefObject<HTMLFormElement | null>;
+}
+
+const ContactForm = ({ formRef }: ContactFormProps) => {
   const [fname, setFname] = useState("");
   const [lname, setLname] = useState("");
   const [email, setEmail] = useState("");
@@ -56,6 +60,7 @@ const ContactForm = () => {
         <form
           className={style.contactForm__main_container__form}
           onSubmit={checkForm}
+          ref={formRef ?? null}
         >
           <h3>Send Us a Message</h3>
 

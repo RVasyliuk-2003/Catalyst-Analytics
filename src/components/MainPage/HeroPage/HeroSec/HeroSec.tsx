@@ -18,7 +18,13 @@ const HeroSec = () => {
           Leverage the power of machine learning and AI to unlock <br />
           insights and drive business growth
         </p>
-        <button className={style.heroSec__text_btn}>Book a Meeting</button>
+        <a
+          href="https://cal.com/"
+          target="_blank"
+          className={style.heroSec__text_btn}
+        >
+          Book a Meeting
+        </a>
 
         <div className={style.heroSec__text_clients}>
           <div className={style.heroSec__text_clients_img}>

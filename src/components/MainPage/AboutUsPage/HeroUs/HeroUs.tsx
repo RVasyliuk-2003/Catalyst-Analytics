@@ -1,4 +1,5 @@
 import style from "./heroUs.module.scss";
+import { Link } from "react-router-dom";
 
 import image from "./../../../../assets/images/logo.webp";
 import frame from "./../../../../assets/images/frame.svg";
@@ -16,9 +17,9 @@ const HeroUs = () => {
           transformation
         </p>
 
-        <button className={style.heroUs__heroUsContent__btn}>
+        <Link to="/contact-us" className={style.heroUs__heroUsContent__btn}>
           Get In Touch
-        </button>
+        </Link>
 
         <img
           className={style.heroUs__heroUsContent__frame}

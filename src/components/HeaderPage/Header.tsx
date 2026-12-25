@@ -7,12 +7,12 @@ const Header = () => {
   return (
     <header>
       <nav className={style.nav}>
-        <div className={style.nav__logo}>
+        <Link to="/" className={style.nav__logo}>
           <img src={logo} alt="Logo" />
           <p className={style.nav__logo_text}>
             Catalyst <br /> Analytics
           </p>
-        </div>
+        </Link>
 
         <div className={style.nav__links}>
           <NavLink to="/">Home</NavLink>
