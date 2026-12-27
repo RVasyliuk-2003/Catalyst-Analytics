@@ -1,5 +1,5 @@
 import style from "./footer.module.scss";
-import logo from "./../../assets/images/Logo.webp";
+import logo from "./../../assets/images/logo.webp";
 
 import facebok from "./images/facebok.svg";
 import twitter from "./images/twitter.svg";
