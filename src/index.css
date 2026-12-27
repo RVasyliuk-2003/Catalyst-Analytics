@@ -24,3 +24,39 @@ button {
   max-width: 1250px;
   margin: 0 auto;
 }
+
+img,
+svg,
+video {
+  max-width: 100%;
+}
+
+@media (max-width: 1279px) {
+  .container {
+    width: 100%;
+    padding-inline: 32px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .container {
+    padding-inline: 20px;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font-size: 16px;
+  }
+
+  h1 {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 359px) {
+  .container {
+    padding-inline: 16px;
+  }
+}
