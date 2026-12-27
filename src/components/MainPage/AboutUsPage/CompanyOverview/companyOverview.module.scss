@@ -38,3 +38,12 @@
     height: 300px;
   }
 }
+
+@media (max-width: 1023.98px) {
+  .companyOverview { padding-top: 56px; padding-bottom: 48px; gap: 36px; background-size: contain;
+    &__ourContainer { flex-direction: column; align-items: stretch; gap: 20px; }
+    &__ourContainer:nth-child(2) { flex-direction: column-reverse; }
+    &__ourContainer_text { max-width: none; }
+    > img { height: auto; max-width: none; }
+  }
+}

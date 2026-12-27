@@ -225,3 +225,26 @@ input:focus {
     }
   }
 }
+
+@media (max-width: 1023.98px) {
+  .caseStudies__cardsGrid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .caseStudies__card { max-width: none; }
+}
+
+@media (max-width: 767.98px) {
+  .caseStudies {
+    padding-top: 64px;
+    padding-bottom: 56px;
+    &__title { font-size: 1.8rem; }
+    &__filter_box { margin-top: 28px; align-items: stretch; flex-direction: column; gap: 12px; }
+    &__filter_box__search_box { max-width: none; }
+    &__filter_box__categorys_sel { flex-wrap: wrap; gap: 10px; }
+    &__filter_box__categorys_sel > select { flex: 1 1 140px; width: auto; padding-inline: 16px 34px; }
+    &__filter_box__btn_clear { flex: 1 1 100%; width: 100%; min-height: 48px; }
+    &__cardsGrid { margin-top: 32px; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+    &__card { max-width: none; padding: 20px; border-radius: 24px; gap: 20px; }
+    &__card__img { width: 100%; height: auto; aspect-ratio: 1.66; }
+    &__card__title { font-size: 1.2rem; }
+    &__card__featur_ul { grid-template-columns: minmax(0, 1fr); }
+  }
+}

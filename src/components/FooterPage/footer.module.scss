@@ -93,3 +93,29 @@
     }
   }
 }
+
+@media (max-width: 767.98px) {
+  .footer {
+    padding: 32px 0;
+    &__contact { margin-top: 28px; align-items: flex-start; flex-direction: column; gap: 24px; }
+    &__contact_info { flex-direction: column; gap: 16px; }
+    &__contact_link, &__policy_links { font-size: 1rem; }
+    &__policy_links { flex-wrap: wrap; gap: 12px 20px; }
+    &__copyright { margin-top: 28px; font-size: 0.9rem; line-height: 1.4; }
+  }
+  .nav {
+    flex-wrap: wrap;
+    gap: 12px;
+    &__links {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px 10px;
+      font-size: 0.9rem;
+      a { display: flex; align-items: center; min-height: 44px; }
+    }
+    &__contactButton { gap: 10px; padding: 8px 10px; }
+    &__media_link { padding: 10px; }
+    &__media_link > img { width: 18px; height: 18px; }
+  }
+}

@@ -88,3 +88,14 @@
     }
   }
 }
+
+@media (max-width: 1023.98px) {
+  .heroUs {
+    &__heroUsContent { margin-top: 26px; padding: 28px 20px; gap: 18px; border-radius: 24px; }
+    &__heroUsContent__title { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+    &__heroUsContent__p { max-width: 42rem; }
+    &__heroUsContent__btn { margin-top: 4px; width: 100%; max-width: 220px; min-height: 44px; }
+    &__heroUsContent__img { position: relative; top: auto; right: auto; display: block; align-self: center; max-width: 240px; height: auto; }
+    &__heroUsContent__frame, &__heroUsContent__frame2 { display: none; }
+  }
+}

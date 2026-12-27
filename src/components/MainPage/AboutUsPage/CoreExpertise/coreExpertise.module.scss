@@ -61,3 +61,14 @@
     }
   }
 }
+
+@media (max-width: 767.98px) {
+  .coreExpertise { padding-top: 64px;
+    &__title { font-size: 1.8rem; }
+    &__core_cards { margin-top: 28px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    &__core_cards__card { max-width: none; min-height: 0; }
+    &__core_cards__card_title { padding: 12px 18px; }
+    &__core_cards__card_img_Box { height: 150px; }
+    &__core_cards__card_p { padding: 18px; }
+  }
+}

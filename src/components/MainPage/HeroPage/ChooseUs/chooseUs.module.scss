@@ -70,3 +70,24 @@
   left: 700px;
   z-index: 8;
 }
+
+@media (max-width: 1023.98px) {
+  .chooseUs__cards { height: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .chooseUs__cards__card { position: relative; inset: auto; width: 100%; height: auto; min-height: 200px; padding: 28px 20px; border-width: 1px; border-radius: 22px; }
+  .chooseUs__cards :nth-child(1), .chooseUs__cards :nth-child(2), .chooseUs__cards :nth-child(3) { left: auto; }
+}
+
+@media (max-width: 767.98px) {
+  .title { margin-top: 64px; margin-bottom: 28px; font-size: 1.8rem; }
+  .chooseUs__cards {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    height: auto;
+    max-width: none;
+    &__card { position: relative; inset: auto; width: 100%; height: auto; min-height: 190px; padding: 26px 22px; border-width: 1px; border-radius: 22px; }
+  }
+  .chooseUs__cards :nth-child(1),
+  .chooseUs__cards :nth-child(2),
+  .chooseUs__cards :nth-child(3) { left: auto; }
+}

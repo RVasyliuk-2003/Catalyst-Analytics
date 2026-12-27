@@ -57,3 +57,12 @@
     align-items: center;
   }
 }
+
+@media (max-width: 767.98px) {
+  .toDiscuss { padding-bottom: 72px;
+    &__container { padding: 32px 20px; gap: 16px; border-radius: 28px; text-align: center; }
+    &__title { font-size: 1.7rem; line-height: 1.25; }
+    &__text { font-size: 1rem; line-height: 1.6; }
+    &__btn { width: 100%; max-width: 240px; min-height: 48px; }
+  }
+}

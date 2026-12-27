@@ -21,6 +21,11 @@ const WeStartedSlider = () => {
           modules={[Navigation, Pagination]}
           spaceBetween={60}
           slidesPerView={3}
+          breakpoints={{
+            0: { slidesPerView: 1, spaceBetween: 16 },
+            471: { slidesPerView: 2, spaceBetween: 24 },
+            768: { slidesPerView: 3, spaceBetween: 60 },
+          }}
           navigation={true}
           // pagination={{ clickable: true }}
         >

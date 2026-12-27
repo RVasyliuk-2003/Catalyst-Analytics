@@ -114,3 +114,19 @@
     justify-content: center;
   }
 }
+
+@media (max-width: 767.98px) {
+  .questions { margin-top: 64px; padding-bottom: 72px;
+    &__title { font-size: 1.8rem; }
+    &__cards { padding-top: 28px; gap: 12px; }
+    &__card { padding: 18px; border-radius: 20px; }
+    &__card__header { gap: 12px; }
+    &__card__number_card { width: 48px; height: 48px; border-radius: 10px; }
+    &__card__number_card > b { font-size: 1.2rem; }
+    &__h3 { font-size: 1rem; line-height: 1.35; }
+    &__card__close_card { gap: 10px; }
+    &__card__answer { margin-left: 0; }
+    &__card__answer_content > p { padding-top: 14px; font-size: 1rem; }
+    &__btn { width: 44px; height: 44px; }
+  }
+}

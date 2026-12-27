@@ -46,3 +46,13 @@
     }
   }
 }
+
+@media (max-width: 767.98px) {
+  .ourUltimate {
+    padding-top: 64px;
+    &__title { font-size: 1.8rem; line-height: 1.25; }
+    &__cards { margin-top: 30px; flex-direction: column; gap: 16px; }
+    &__card { max-width: none; padding: 28px 20px; border-radius: 24px; gap: 20px; }
+    &__card > img { width: min(100%, 160px); height: auto; }
+  }
+}

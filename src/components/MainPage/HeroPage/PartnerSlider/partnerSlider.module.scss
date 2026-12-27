@@ -46,6 +46,22 @@
   }
 }
 
+@media (max-width: 767.98px) {
+  .partnerSlider {
+    padding-block: 28px;
+
+    &__containerImg {
+      gap: 52px;
+
+      > img {
+        width: auto;
+        max-width: 130px;
+        height: 36px;
+      }
+    }
+  }
+}
+
 @keyframes scrollAnimation {
   0% {
     transform: translateX(0);

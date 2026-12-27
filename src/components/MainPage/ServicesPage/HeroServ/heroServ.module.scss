@@ -61,3 +61,17 @@
     transform: translateY(-50%);
   }
 }
+
+@media (max-width: 1023.98px) {
+  .heroServ {
+    margin-top: 28px;
+    padding: 28px 20px 24px;
+    border-radius: 24px;
+
+    &__textBox { margin: 0; max-width: none; }
+    &__title { font-size: clamp(1.7rem, 7vw, 2.25rem); line-height: 1.25; }
+    &__text { margin-top: 18px; }
+    &__img, &__img2 { display: none; }
+    &__main_img { position: relative; top: auto; right: auto; transform: none; display: block; width: 100%; height: auto; margin: 24px auto 0; }
+  }
+}

@@ -111,3 +111,29 @@
     }
   }
 }
+
+@media (max-width: 1023.98px) {
+  .heroSec {
+    padding-top: 54px;
+    padding-bottom: 48px;
+    background-size: 760px auto;
+
+    &__img {
+      position: relative;
+      display: block;
+      top: auto;
+      right: auto;
+      transform: none;
+      width: min(100%, 360px);
+      height: auto;
+      margin: 30px auto 0;
+    }
+
+    &__bgGradient { display: none; }
+    &__text > h1 { font-size: clamp(2.35rem, 11vw, 3.5rem); }
+    &__text > h1 > b { border-radius: 12px; padding-inline: 8px; }
+    &__text_desc { margin-top: 20px; font-size: 1.05rem; line-height: 1.5; }
+    &__text_btn { margin-top: 24px; width: 100%; max-width: 240px; min-height: 44px; }
+    &__text_clients { flex-wrap: wrap; }
+  }
+}

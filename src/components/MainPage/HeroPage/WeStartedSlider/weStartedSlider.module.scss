@@ -321,3 +321,37 @@
   right: 0px;
   left: auto;
 }
+
+@media (max-width: 767.98px) {
+  .weStartedSlider { margin-top: 72px; }
+  .title { margin-bottom: 30px; font-size: 1.8rem; }
+  .sliderContainer { padding-inline: 38px; }
+  .card { gap: 24px; }
+  .line { gap: 10px; }
+  .line img { width: 36px; height: 36px; }
+  .btn { margin-top: 32px; width: 100%; max-width: 220px; min-height: 48px; }
+  .linearLeft, .linearRight { width: 40px; }
+  :global(.swiper-button-next), :global(.swiper-button-prev) { width: 40px; height: 40px; padding: 8px; }
+}
+
+@media (max-width: 470px) {
+  .weStartedSlider { margin-top: 56px; }
+  .title { margin-bottom: 24px; font-size: 1.6rem; }
+  .sliderContainer { padding-inline: 0; }
+  .card { gap: 20px; padding-inline: 8px; }
+  .card p { max-width: 28rem; font-size: 1rem; line-height: 1.55; }
+  .line { gap: 8px; }
+  .line > svg { flex: 1 1 0; width: auto; min-width: 0; }
+  .line img { flex: 0 0 36px; width: 36px; height: 36px; }
+  .linearLeft, .linearRight { display: none; }
+  :global(.swiper-button-next), :global(.swiper-button-prev) {
+    top: auto;
+    bottom: -56px;
+    transform: none;
+    width: 40px;
+    height: 40px;
+  }
+  :global(.swiper-button-prev) { left: 0; }
+  :global(.swiper-button-next) { right: 0; }
+  .btn { margin-top: 72px; }
+}

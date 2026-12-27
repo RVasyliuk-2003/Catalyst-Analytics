@@ -76,3 +76,14 @@
 
   width: 500px;
 }
+
+@media (max-width: 1023.98px) {
+  .heroContact { margin-top: 26px;
+    &__hero_container { height: auto; min-height: 0; padding: 28px 20px; border-radius: 24px; flex-direction: column; align-items: flex-start; gap: 24px; }
+    &__text_box { gap: 16px; }
+    &__h2 { font-size: clamp(1.8rem, 8vw, 2.5rem); }
+    &__btn { margin-top: 4px; width: 100%; max-width: 220px; min-height: 44px; }
+    &__img { display: block; align-self: center; max-width: 260px; height: auto; }
+  }
+  .imgAbsolute1, .imgAbsolute2 { display: none; }
+}
