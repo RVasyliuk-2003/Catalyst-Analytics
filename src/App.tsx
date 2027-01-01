@@ -3,10 +3,23 @@ import "./index.css";
 import Header from "./components/HeaderPage/Header";
 import Main from "./components/MainPage/Main";
 import Footer from "./components/FooterPage/Footer";
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
+
+const ScrollToTop = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+};
 
 const App = () => {
   return (
     <section className="container">
+      <ScrollToTop />
       <svg
         width="0"
         height="0"
