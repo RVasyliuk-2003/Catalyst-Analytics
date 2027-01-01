@@ -2,6 +2,7 @@ import style from "./caseStudies.module.scss";
 import { useState } from "react";
 
 import { caseStudiesData } from "./caseStudiesData";
+import { Link } from "react-router-dom";
 import line from "./images/line.svg";
 import search from "./../../../../assets/images/search.svg";
 
@@ -16,6 +17,8 @@ const CaseStudies = () => {
     { label: "Oldest first", value: "Oldest" },
     { label: "Most Popular", value: "Defaults" },
   ];
+
+  // const renderStudiesList =
 
   const [searchIn, setSearchIn] = useState<string>("");
   const [searchCat, setSearchCat] = useState<string>("");
@@ -133,13 +136,16 @@ const CaseStudies = () => {
 
             <div className={style.caseStudies__card__btn_card}>
               <h3 className={style.caseStudies__card__title}>{ell.title}</h3>
-              <button className={style.caseStudies__card__btn}>
+              <Link
+                to={`/NewStoreForStudies/${ell.id}`}
+                className={style.caseStudies__card__btn}
+              >
                 <img
                   className={style.caseStudies__card__btn_line}
                   src={line}
                   alt="line"
                 />
-              </button>
+              </Link>
             </div>
 
             <p className={style.caseStudies__card__desk}>{ell.description}</p>

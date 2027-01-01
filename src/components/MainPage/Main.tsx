@@ -6,6 +6,7 @@ import Career from "./Career/Career";
 import ContactUs from "./ContactUs/ContactUs";
 
 import { CareerDetalisPage } from "./Career/CareerDetalisPage/CareerDetalisPage";
+import NewStoreForStudies from "./Portfolio/CaseStudies/NewStoreForStudies/NewStoreForStydies";
 
 import { Route, Routes } from "react-router-dom";
 
@@ -21,6 +22,10 @@ export default function Main() {
         <Route path="/contact-us" element={<ContactUs />} />
 
         <Route path="/CareerDetalisPage/:id" element={<CareerDetalisPage />} />
+        <Route
+          path="/NewStoreForStudies/:id"
+          element={<NewStoreForStudies />}
+        />
       </Routes>
     </main>
   );
