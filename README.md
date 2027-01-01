@@ -1,136 +1,120 @@
-# React + TypeScript — шаблон проєкту
+<div align="center">
 
-Базовий шаблон для створення вебзастосунків на **React, TypeScript і Vite**. Містить початкову конфігурацію та інструменти, які допомагають швидше розпочинати нові проєкти.
+# 📊 Catalyst Analytics
 
-## Зміст
+**A data and AI solutions company website with service, portfolio, team, and contact pages.**
 
-- [Технології](#технології)
-- [Початок роботи](#початок-роботи)
-- [Доступні команди](#доступні-команди)
-- [Структура проєкту](#структура-проєкту)
-- [Змінні середовища](#змінні-середовища)
-- [Встановлення додаткових бібліотек](#встановлення-додаткових-бібліотек)
-- [Створення нового проєкту](#створення-нового-проєкту)
+[Українська версія](README.uk.md) · [GitHub repository](https://github.com/RVasyliuk-2003/Catalyst-Analytics)
 
-## Технології
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![SCSS Modules](https://img.shields.io/badge/Styles-SCSS%20Modules-CD6799?logo=sass&logoColor=white)
+![Vercel](https://img.shields.io/badge/Deployment-Vercel-000000?logo=vercel&logoColor=white)
 
-- **React** — створення інтерфейсів користувача.
-- **TypeScript** — типізація JavaScript і виявлення помилок під час розробки.
-- **Vite** — запуск сервера розробки та збирання проєкту.
-- **CSS Modules** — ізольовані стилі компонентів.
-- **ESLint** — статичний аналіз коду.
-- **Prettier** — автоматичне форматування коду.
+</div>
 
-## Початок роботи
+---
 
-### Встановлення
+## ✨ Features
 
-1. Встанови залежності:
+**Company website**
 
-   ```bash
-   npm install
-   ```
+- Landing page with a hero section, partner carousel, and company highlights
+- Dedicated Services, About Us, Portfolio, Career, and Contact pages
+- Responsive layouts for desktop, tablet, and mobile screens
+- Shared header navigation and footer with contact and social links
 
-2. Запусти сервер розробки:
+**Portfolio and careers**
 
-   ```bash
-   npm run dev
-   ```
+- Case studies with keyword search, category filtering, and sorting
+- Case study detail pages selected by ID, with project overview, architecture, metrics, technology stack, deliverables, gallery, and testimonial
+- Career positions with filtering and individual job detail pages
+- Service and industry cards link to portfolio results using URL query parameters
 
-## Доступні команди
+**Navigation**
 
-| Команда                | Призначення                                        |
-| ---------------------- | -------------------------------------------------- |
-| `npm run dev`          | Запуск сервера розробки                            |
-| `npm run build`        | Перевірка TypeScript і створення production-збірки |
-| `npm run preview`      | Перегляд створеної production-збірки               |
-| `npm run lint`         | Перевірка коду за допомогою ESLint                 |
-| `npm run format`       | Автоматичне форматування файлів через Prettier     |
-| `npm run format:check` | Перевірка форматування без змін файлів             |
+- React Router routes for the main site pages and detail pages
+- New route navigation starts at the top of the page
+- Portfolio filters can be opened from a URL, for example `/portfolio?category=Machine%20Learning`
 
-Після значних змін рекомендується запускати:
+---
+
+## 🧱 Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Frontend | React 19, TypeScript |
+| Build tool | Vite 8 |
+| Routing | React Router 7 |
+| Styling | SCSS Modules, global CSS |
+| UI components | Swiper, `react-international-phone` |
+| Deployment | Vercel |
+
+---
+
+## 🏗️ Architecture highlights
+
+- `src/main.tsx` mounts the app and provides `BrowserRouter`.
+- `src/App.tsx` composes the shared header, routed content, and footer. Its `ScrollToTop` component resets scroll position when the route changes.
+- `src/components/MainPage/Main.tsx` defines the application routes.
+- Each page and component keeps its styles in a nearby SCSS module.
+- Content for services, industries, case studies, and jobs is stored in TypeScript data files and rendered by corresponding components.
+- The Portfolio page reads `category` and `search` query parameters to initialize the Case Studies filters.
+- `vercel.json` runs `npm run build`, serves the `dist` directory, and rewrites requests to `index.html` for client-side routes.
+
+---
+
+## 🚀 Getting started
+
+**Requirements:** Node.js and npm.
 
 ```bash
-npm run lint
-npm run build
+git clone https://github.com/RVasyliuk-2003/Catalyst-Analytics.git
+cd Catalyst-Analytics
+npm install
+npm run dev
 ```
 
-## Структура проєкту
+Vite prints the local development URL in the terminal.
+
+### Available commands
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Run TypeScript project builds and create the production bundle |
+| `npm run preview` | Preview the production bundle locally |
+| `npm run lint` | Check source files with Oxlint |
+| `npm run format` | Format project files with Prettier |
+| `npm run format:check` | Check formatting without changing files |
+
+---
+
+## 📁 Project structure
 
 ```text
 src/
-├── assets/       # Зображення та інші ресурси
-├── components/   # Повторно використовувані компоненти
-├── pages/        # Сторінки застосунку
-├── hooks/        # Власні React-хуки
-├── types/        # Спільні типи TypeScript
-├── App.tsx       # Кореневий компонент
-├── App.module.css
-├── index.css     # Глобальні стилі
-└── main.tsx      # Точка входу застосунку
-└── reset.css     # скидання дефолтних стилів
-
-
+├── assets/                  # Shared images and icons
+├── components/
+│   ├── HeaderPage/          # Site header and navigation
+│   ├── FooterPage/          # Site footer
+│   └── MainPage/
+│       ├── HeroPage/        # Landing page sections
+│       ├── ServicesPage/    # Services and industries
+│       ├── Portfolio/       # Case studies and project details
+│       ├── AboutUsPage/     # Company information
+│       ├── Career/          # Job listings and detail pages
+│       └── ContactUs/       # Contact page and form
+├── data/                    # Shared service, project, and job data
+├── App.tsx                  # Shared application shell
+├── index.css                # Global styles and design variables
+├── reset.css                # Browser style reset
+└── main.tsx                 # React entry point and router
 ```
 
-Деякі папки можуть бути відсутні на початку. Створюй їх у міру потреби.
+---
 
-## Змінні середовища
+## 👤 Author
 
-Файл `.env.example` містить приклад змінних середовища, які можуть знадобитися проєкту.
-
-Щоб почати роботу з власними значеннями:
-
-1. Створи файл `.env` у корені проєкту.
-2. Скопіюй до нього потрібні змінні з `.env.example`.
-3. Заміни прикладові значення на актуальні.
-
-Приклад:
-
-```env
-VITE_API_URL=https://api.example.com
-VITE_APP_NAME=My React App
-```
-
-Отримання значень у коді:
-
-```ts
-const apiUrl = import.meta.env.VITE_API_URL;
-const appName = import.meta.env.VITE_APP_NAME;
-```
-
-**Безпека:** усі змінні з префіксом `VITE_`, використані в клієнтському коді, доступні користувачам браузера. Не зберігай у них паролі, приватні ключі, токени з підвищеними привілеями або інші секрети.
-
-Не додавай реальний файл `.env` до Git. Для нових змінних оновлюй `.env.example`, використовуючи безпечні прикладові значення.
-
-## Створення нового проєкту
-
-Якщо цей репозиторій налаштовано як шаблон GitHub:
-
-1. Відкрий його сторінку на GitHub.
-2. Натисни **Use this template**.
-3. Вибери **Create a new repository**.
-4. Вкажи назву нового проєкту.
-5. Створи репозиторій.
-6. Клонуй його на комп'ютер і встанови залежності:
-
-   ```bash
-   npm install
-   ```
-
-7. Запусти проєкт:
-
-   ```bash
-   npm run dev
-   ```
-
-Після цього можна змінювати компоненти, стилі та конфігурацію відповідно до потреб нового застосунку.
-
-## Принципи використання шаблону
-
-- Використовуй TypeScript для типізації компонентів, функцій і даних.
-- Зберігай стилі компонентів у CSS Modules, а глобальні стилі — в окремому файлі.
-- Не встановлюй бібліотеки без конкретної потреби.
-- Не додавай секрети до репозиторію.
-- Перед публікацією змін перевіряй код і production-збірку.
-- Підтримуй цей шаблон у робочому стані, щоб використовувати його в наступних проєктах.
+**RVasyliuk-2003** · [GitHub](https://github.com/RVasyliuk-2003)
