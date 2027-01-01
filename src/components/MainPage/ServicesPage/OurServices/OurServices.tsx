@@ -2,8 +2,16 @@ import style from "./ourServices.module.scss";
 import line from "./../images/line.svg";
 
 import { servicesData } from "./servicesData.ts";
+import { useNavigate } from "react-router-dom";
 
 const OurServices = () => {
+  const navigate = useNavigate();
+
+  const openCaseStudies = (id: number) => {
+    const category = id === 1 ? "Machine Learning" : id === 4 ? "Data Engineering" : "Web Engineering";
+    navigate(`/portfolio?category=${encodeURIComponent(category)}`);
+  };
+
   return (
     <section className={style.ourServices}>
       <h2 className={style.ourServices__title}>Our Services</h2>
@@ -32,7 +40,7 @@ const OurServices = () => {
               ))}
             </ul>
 
-            <button className={style.ourServices__card_btn}>
+            <button className={style.ourServices__card_btn} onClick={() => openCaseStudies(ell.id)}>
               <span>
                 <img src={line} alt="Line" />
               </span>

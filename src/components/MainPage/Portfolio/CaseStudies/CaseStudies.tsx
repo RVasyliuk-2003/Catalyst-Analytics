@@ -3,6 +3,7 @@ import { useState } from "react";
 
 import { caseStudiesData } from "./caseStudiesData";
 import { Link } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import line from "./images/line.svg";
 import search from "./../../../../assets/images/search.svg";
 
@@ -12,6 +13,7 @@ type Sort = {
 };
 
 const CaseStudies = () => {
+  const [searchParams] = useSearchParams();
   const sortOptions: Sort[] = [
     { label: "Newest first", value: "Newest" },
     { label: "Oldest first", value: "Oldest" },
@@ -20,8 +22,8 @@ const CaseStudies = () => {
 
   // const renderStudiesList =
 
-  const [searchIn, setSearchIn] = useState<string>("");
-  const [searchCat, setSearchCat] = useState<string>("");
+  const [searchIn, setSearchIn] = useState<string>(searchParams.get("search") || "");
+  const [searchCat, setSearchCat] = useState<string>(searchParams.get("category") || "");
   const [selectSort, setSelectSort] = useState<string>("Defaults");
 
   const noRepeat = [...new Set(caseStudiesData.map((ell) => ell.category))];
@@ -48,9 +50,10 @@ const CaseStudies = () => {
   };
 
   const filteredByCategory = filteredData.filter((ell) => {
+    const matchesSearch = !searchIn || ell.title.toLowerCase().includes(searchIn.toLowerCase());
     const matchesCategory = !searchCat || searchCat === ell.category;
 
-    return matchesCategory;
+    return matchesSearch && matchesCategory;
   });
 
   const sorts = [...filteredByCategory].sort((x, y) => {

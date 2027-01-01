@@ -2,8 +2,15 @@ import style from "./weServe.module.scss";
 import { industriesData } from "./industriesData.ts";
 
 import line from "./../images/line.svg";
+import { useNavigate } from "react-router-dom";
 
 const WeServe = () => {
+  const navigate = useNavigate();
+
+  const openCaseStudies = (title: string) => {
+    navigate(`/portfolio?search=${encodeURIComponent(title)}`);
+  };
+
   return (
     <section className={style.weServe}>
       <h2 className={style.weServe__title}>Industries We Serve</h2>
@@ -31,7 +38,7 @@ const WeServe = () => {
               ))}
             </ul>
 
-            <button className={style.weServe__cards__card_btn}>
+            <button className={style.weServe__cards__card_btn} onClick={() => openCaseStudies(ell.title)}>
               <span>
                 <img
                   className={style.weServe__cards__card_btn_line}
